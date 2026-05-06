@@ -1,0 +1,63 @@
+<!-- Graphics Example Code.
+index.html - The web page document containing the canvas (drawing surface).  It launches your JavaScript files. //-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        /* Set additional styling options for the columns*/
+        .column {
+        float: left;
+        width: 50%;
+        }
+        .row:after {
+        content: "";
+        display: table;
+        clear: both;
+        }
+    </style>
+
+    <meta charset="UTF-8"/>
+    <link rel="icon" href="assets/fav.ico">
+    <title>Sea Otters</title></head>
+<body style="background: DarkGray">
+<!-- Begin typing your web page's text here. //-->
+
+<button id="Otters">Main scene</button>
+<button id="otters-test">otters test scene</button>
+<button id="ocean-scene">Ocean Waves</button> 
+<button id="kelp-test">kelp test scene</button>
+<button id="otter-model-test">otter model test scene</button>
+<button id="waves-kelp-test">waves + kelp test scene</button>
+<button id="shell-test">shell test scene</button>
+
+
+<!-- The following code embeds a WebGL canvas panel powered by a tree of Components from tiny-graphics.  //-->
+<div id="main-section" class="document-builder"></div>
+<script type=module>
+// ********************* THE ENTRY POINT OF YOUR JAVASCRIPT PROGRAM STARTS HERE *********************
+// Indicate which element on the page you want the Canvas_Widget to replace with a 3D WebGL area:
+const element_to_replace = document.querySelector ("#main-section");
+import {main_scene, scene_selector, additional_scenes} from './main-scene.js';
+const root = new main_scene ();                                                     // This line creates your scene.
+root.animated_children.push (...additional_scenes.map (scene => new scene ()));
+root.render_layout (element_to_replace);
+
+function select_scene(i) {
+    element_to_replace.innerHTML = "";
+    const scene = scene_selector(i);
+    const root = new scene();                                                     // This line creates your scene.
+    root.animated_children.push (...additional_scenes.map (scene => new scene ()));
+    root.render_layout (element_to_replace);
+}
+
+document.getElementById("Otters").addEventListener("click", () => { select_scene(1) });
+document.getElementById("otters-test").addEventListener("click", () => { select_scene(2) });
+document.getElementById("ocean-scene").addEventListener("click", () => { select_scene(3) });
+document.getElementById("kelp-test").addEventListener("click", () => { select_scene(4) });
+document.getElementById("otter-model-test").addEventListener("click", () => { select_scene(5) });
+document.getElementById("waves-kelp-test").addEventListener("click", () => { select_scene(6) });
+document.getElementById("shell-test").addEventListener("click", () => { select_scene(7) });
+</script>
+
+</body>
+</html>
